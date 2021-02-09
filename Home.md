@@ -1,5 +1,10 @@
 Alhena is a single cell DNA (scDNA) QC dashboard.
 
+This wiki describes the entire stack used for the dashboard:
+- Alhena react layer (https://github.com/shahcompbio/alhena)
+- Alhena graphQL layer (https://github.com/shahcompbio/alhena-graphql)
+- Elasticsearch DB + related loaders (https://github.com/shahcompbio/alhena-loader)
+
 ## Features
 
 * Compatible with CSV output from [single cell pipeline](https://github.com/shahcompbio/single_cell_pipeline).
