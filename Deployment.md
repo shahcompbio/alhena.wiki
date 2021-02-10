@@ -10,7 +10,7 @@ Loading Setup
 
 ElasticSearch Setup
 * 16GB RAM, 4 CPUs
-* 1 mounted disk per node
+* 1 mounted disk per node (~1TB each)
 * docker and docker-compose
 
 Webserver Setup
