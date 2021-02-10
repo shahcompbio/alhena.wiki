@@ -8,19 +8,18 @@ This page describes how to set up the project locally for development.
 
 ### Elasticsearch
 
-We will need to set up an Elasticsearch instance with encryption so we can access the security features.
+We will need to set up an Elasticsearch instance with encryption so we can access the security features. The instructions on setting that up can be found here: https://www.elastic.co/guide/en/elasticsearch/reference/current/configuring-tls-docker.html
 
-
-
-Pull the docker image for Elasticsesarch and then run the container:
-
-```
-docker pull docker.elastic.co/elasticsearch/elasticsearch
-
-docker run -d -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" docker.elastic.co/elasticsearch/elasticsearch
-```
 
 Please read the loading data page for more information on how to populate the database.
+
+### Redis
+
+You can start your own redis server through docker containers:
+
+```
+docker run --name some-redis -d redis
+```
 
 
 ### GraphQL
@@ -36,6 +35,16 @@ Go into the directory and install the dependencies:
 ```
 cd alhena-graphql
 yarn install
+```
+
+Add an `.env` file:
+```
+REDIS_HOST=localhost
+REDIS_PORT=6379
+ES_USER=elastic
+ES_PASSWORD=PleaseChangeMe
+ELASTICSEARCH_NODE=https://localhost:9200
+
 ```
 
 Then start the development server.
