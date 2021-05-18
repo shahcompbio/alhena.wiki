@@ -21,21 +21,16 @@ Webserver Setup
 
 ## Loading
 
-Check out loading code
-```
-git clone https://github.com/shahcompbio/alhena-loader
-```
-
-Setup virtual environment
+Setup virtual environment in the loader server
 ```
 python3 -m venv <!!! /path/to/new/virtual/environment>
 
 source <!!! /path/to/new/virtual/environment>/bin/activate
 ```
 
-Install dependencies
+Install the loading code
 ```
-pip install -r requirements.txt
+pip install -e git://github.com/shahcompbio/alhenaloader.git#egg=alhenaloader
 ```
 
 Add these variables into your bash_profile (see Elasticsearch setup for values)
@@ -104,7 +99,7 @@ services:
 volumes: {"certs"}
 ```
 
-Lastly, create a `docker-compsoe.yml` file with contents (making sure you edit places with `!!!` accordingly):
+Lastly, create a `docker-compose.yml` file with contents (making sure you edit places with `!!!` accordingly):
 ```
 version: "3"
 services:
