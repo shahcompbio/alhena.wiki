@@ -346,8 +346,10 @@ docker-compose up -d
 ```
 
 ### Part 2 - nginx
+We setup our webserver with nginx. Here are instructions on how to install that on your system. 
+`https://ubuntu.com/tutorials/install-and-configure-nginx#2-installing-nginx` 
 
-Here, we will connect the URL's port 443 to the app. In our production instances, we do that by adding a new file in `/etc/nginx/conf.d/`, but you may already have the server block specified in a different file, so adjust as needed.
+Here, we will connect the URL's port 443 to the app. In our production instances, we do that by adding a new file in `/etc/nginx/conf.d/` called default.conf, but you may already have the server block specified in a different file, so adjust as needed. After you make any changes to these files you will need to restart the service to apply those changes. Depending on what system you have that command might be something like "sudo service nginx restart" and then "sudo service nginx status" to make sure it's running.
 
 ```
 upstream alhena-db {
