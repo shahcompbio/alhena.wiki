@@ -19,27 +19,6 @@ Webserver Setup
 * nginx
 
 
-## Loading
-
-Setup virtual environment in the loader server
-```
-python3 -m venv <!!! /path/to/new/virtual/environment>
-
-source <!!! /path/to/new/virtual/environment>/bin/activate
-```
-
-Install the loading code
-```
-pip install -e git://github.com/shahcompbio/alhenaloader.git#egg=alhenaloader
-```
-
-Add these variables into your bash_profile (see Elasticsearch setup for values)
-```
-export ALHENA_ES_USER=elastic
-export ALHENA_ES_PASSWORD=<!!! password>
-```
-
-
 ## Elasticsearch
 
 This setup describes a 3 node Elasticsearch instance (named es01, es02, es03). Adjust this setup as needed.
@@ -252,6 +231,36 @@ Response:
   },
   "tagline" : "You Know, for Search"
 }
+```
+
+## Loading Data
+
+Setup virtual environment in the loader server
+```
+python3 -m venv <!!! /path/to/new/virtual/environment>
+
+source <!!! /path/to/new/virtual/environment>/bin/activate
+```
+
+Install the loading code
+```
+pip install -e git://github.com/shahcompbio/alhenaloader.git#egg=alhenaloader
+```
+
+Add these variables into your bash_profile (see Elasticsearch setup for values)
+```
+export ALHENA_ES_USER=elastic
+export ALHENA_ES_PASSWORD=PleaseChangeMe
+```
+
+Run the initialization call - this will set up the default project (DLP) and any initial indices
+```
+alhenaloader initialize
+```
+
+Now you should be able to load the test data
+```
+alhenaloader --id TEST_123 load <path to test data>
 ```
 
 
