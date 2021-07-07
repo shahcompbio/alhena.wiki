@@ -337,7 +337,9 @@ REDIS_HOST=redis
 REDIS_PORT=6379
 ES_USER=elastic
 ES_PASSWORD=<!!! Password for ES>
-ELASTICSEARCH_NODE=<!!! URL>/alhena/db
+ELASTICSEARCH_NODE=https://<!!! URL>/alhena/db
+REACT_APP_BASENAME=alhena
+SERVER_NAME=<!!! URL>
 ```
 
 You should be able to start the docker containers now:
