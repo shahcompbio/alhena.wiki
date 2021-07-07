@@ -333,7 +333,7 @@ services:
 
 In the same directory, add a graphql.env file (edit `!!!` where appropriate)
 ```
-REDIS_HOST=localhost
+REDIS_HOST=redis
 REDIS_PORT=6379
 ES_USER=elastic
 ES_PASSWORD=<!!! Password for ES>
