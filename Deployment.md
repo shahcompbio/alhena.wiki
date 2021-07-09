@@ -406,3 +406,26 @@ server {
 }
 ```
 After you make any changes to these files you will need to restart the service to apply those changes. Depending on what system you have that command might be something like "sudo service nginx restart" and then "sudo service nginx status" to make sure it's running.
+
+The final step involves creating certificates for your domain or IP. If you plan on using an IP, you'll need to create self signed certificate using Openssl and, more commonly, if you plan on using a domain you'll need to go through the instructions listed here https://certbot.eff.org/. The bot will install the certificates and alter your nginx file. Restart your nginx server. 
+
+### Troubleshooting 
+
+Server errors  
+   - Are your http/https ports are open?
+   - Are you the root user? Many of these commands need the user to be able to sudo. 
+
+Nginx issues 
+   - Have you checked the error logs? (tail -30 /var/log/nginx/error.log)  
+   - Have you tried checking the status of nginx to pinpoint an issue in the nginx conf file? (service ningx status) 
+
+Docker issues 
+   - Are all containers started? 
+   - Are all containers running? 
+   - Have you tried pulling in new images?
+   - Is the graphql password set correctly in your graphql.env file?
+   - Are all the variables set correctly in the env files? 
+   - Have you checked the docker logs?
+   - Are the es containers still starting up?
+   - Have you tried re-starting containers? 
+   - Do your ES docker containers have access to your persistent data folders?  
